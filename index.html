@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aastavahetuse Padeliturniir</title>
+  <style>
+    :root { --bg:#07111f; --bg-soft:#0e1e36; --card:#122542; --gold:#f5b921; --gold-light:#ffe28a; --text:#f3f7fc; --muted:#b6c6dc; --accent:#38bdf8; --border:rgba(245,185,33,.28); --radius:18px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at top,#152c4e 0%,var(--bg) 60%); color:var(--text); line-height:1.6; }
+    header { position:sticky; top:0; z-index:20; backdrop-filter:blur(12px); background:rgba(7,17,31,.85); border-bottom:1px solid rgba(255,255,255,.08); }
+    .nav { max-width:1080px; margin:auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .brand { font-weight:800; letter-spacing:.04em; color:var(--gold-light); text-decoration:none; font-size:1rem; }
+    .nav-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:.92rem; font-weight:500; transition:.2s; }
+    .nav-links a:hover { color:var(--gold-light); }
+    .hero { max-width:1080px; margin:auto; padding:64px 20px 44px; text-align:center; }
+    .badge { display:inline-block; padding:6px 14px; border-radius:999px; background:rgba(245,185,33,.14); border:1px solid var(--border); color:var(--gold-light); font-size:.85rem; font-weight:700; margin-bottom:18px; letter-spacing:.03em; }
+    h1 { font-size:clamp(2.1rem,5vw,3.6rem); line-height:1.12; font-weight:900; color:#fff; margin-bottom:16px; }
+    h1 span { color:var(--gold); }
+    .hero p { max-width:680px; margin:0 auto 28px; color:var(--muted); font-size:1.08rem; }
+    .cta-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:12px 22px; border-radius:12px; font-weight:700; text-decoration:none; border:none; cursor:pointer; font-size:.96rem; transition:.15s; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:linear-gradient(135deg,var(--gold),#e09f00); color:#091322; }
+    .btn-secondary { background:rgba(255,255,255,.08); color:var(--text); border:1px solid rgba(255,255,255,.14); }
+    main { max-width:1080px; margin:auto; padding:0 20px 72px; }
+    section { margin-top:48px; }
+    .section-title { font-size:1.65rem; font-weight:800; margin-bottom:8px; color:#fff; }
+    .section-subtitle { color:var(--muted); margin-bottom:22px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; }
+    .card { background:linear-gradient(180deg,rgba(18,37,66,.92),rgba(11,24,44,.95)); border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:0 12px 28px rgba(0,0,0,.25); }
+    .card h3 { color:var(--gold-light); font-size:1.12rem; margin-bottom:10px; }
+    .card p,.card li { color:var(--muted); font-size:.96rem; }
+    .card ul { padding-left:18px; display:grid; gap:8px; }
+    .schedule-item { display:flex; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+    .schedule-item:last-child { border-bottom:none; padding-bottom:0; }
+    .time { min-width:96px; font-weight:800; color:var(--gold); }
+    form { display:grid; gap:14px; }
+    label { display:grid; gap:6px; font-size:.9rem; font-weight:600; color:var(--text); }
+    input,select,textarea { width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:rgba(7,17,31,.75); color:var(--text); font-family:inherit; font-size:.95rem; }
+    input:focus,select:focus,textarea:focus { outline:2px solid var(--gold); border-color:transparent; }
+    .players-list { list-style:none; padding-left:0!important; display:grid; gap:10px; }
+    .player-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); }
+    .tag { font-size:.78rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(56,189,248,.16); color:#7dd3fc; white-space:nowrap; }
+    .status-msg { font-size:.9rem; color:#86efac; min-height:20px; }
+    footer { text-align:center; padding:28px 20px 44px; color:var(--muted); font-size:.88rem; border-top:1px solid rgba(255,255,255,.08); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">AASTAVAHETUSE PADELITURNIIR</a>
+      <div class="nav-links"><a href="#info">Info</a><a href="#ajakava">Ajakava</a><a href="#auhinnad">Auhinnad</a><a href="#registreerimine">Registreerimine</a></div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Aasta viimane väljakulahing</div>
+    <h1>Aastavahetuse <span>Padeliturniir</span></h1>
+    <p>Tule lõpeta aasta heas seltskonnas, kiire tempoga padelimängude, lõbusate eriauhindade ja mõnusa aastavahetuse meeleoluga. Kõik vajalik info leiad ühest kohast.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#registreerimine">Pane end kirja</a><a class="btn btn-secondary" href="#ajakava">Vaata ajakava</a></div>
+  </section>
+
+  <main>
+    <section id="info">
+      <h2 class="section-title">Turniiri info</h2>
+      <p class="section-subtitle">Muuda kuupäeva, asukohta ja osalustasu vastavalt oma üritusele.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Kuupäev ja aeg</h3><p><strong>Kuupäev:</strong> 30. detsember (muuda sobivaks)</p><p><strong>Kogunemine:</strong> 17:30</p><p><strong>Esimesed mängud:</strong> 18:00</p></div>
+        <div class="card"><h3>Asukoht ja väljakud</h3><p><strong>Väljakud:</strong> Lisa siia padelikeskuse nimi</p><p><strong>Aadress:</strong> Lisa tänav ja linn</p><p><strong>Varustus:</strong> Võta kaasa reket ja sisejalanõud</p></div>
+        <div class="card"><h3>Osalustasu ja formaat</h3><p><strong>Osalustasu:</strong> Lisa tasu või „Tasuta osalemine”</p><p><strong>Formaat:</strong> Paarismäng / rotatsioon (muuda)</p><p><strong>Tase:</strong> Kõik tasemed oodatud</p></div>
+      </div>
+    </section>
+
+    <section id="ajakava">
+      <h2 class="section-title">Ajakava</h2>
+      <p class="section-subtitle">Orienteeruv kava, mida saad jooksvalt täpsustada.</p>
+      <div class="card">
+        <div class="schedule-item"><div class="time">17:30</div><div><strong>Kogunemine ja soojendus</strong> – väljakute jaotamine, tervitusjoogid.</div></div>
+        <div class="schedule-item"><div class="time">18:00</div><div><strong>Alagrupid / turniirimängud</strong> – lühikesed ja kaasahaaravad setid.</div></div>
+        <div class="schedule-item"><div class="time">20:30</div><div><strong>Finaalid ja eriauhinnad</strong> – poodiumikohad ja legendide tunnustamine.</div></div>
+        <div class="schedule-item"><div class="time">21:15</div><div><strong>Aastavahetuse koosviibimine</strong> – snäkid, muusika ja vaba suhtlus.</div></div>
+      </div>
+    </section>
+
+    <section id="auhinnad">
+      <h2 class="section-title">Kohad ja eriauhinnad</h2>
+      <p class="section-subtitle">Lisaks esikolmikule jagame välja ka kõige meeldejäävamad eritiitlid.</p>
+      <div class="grid-2">
+        <div class="card"><h3>Poodiumikohad</h3><ul><li><strong>I koht – Väljakute Valitseja:</strong> „Teised tulid mängima, tema tuli võitma.”</li><li><strong>II koht – Peaaegu Legend:</strong> „Võit oli nii lähedal, et peaaegu sai käega katsuda.”</li><li><strong>III koht – Poodiumi Päästja:</strong> „Keegi pidi ka kolmanda koha ära võtma. Tubli töö!”</li></ul></div>
+        <div class="card"><h3>Eriauhinnad</h3><ul><li><strong>Aasta Raketilaskur:</strong> Kõige rohkem palle planeedilt välja löönud mängijale.</li><li><strong>Aasta Draamakuningas/-kuninganna:</strong> Kõige dramaatilisema kukkumise, hüppe või reaktsiooni eest.</li><li><strong>Õhk Oli Täis Võimalusi:</strong> Kõige legendaarsema möödalöögi eest.</li><li><strong>Suurim Eneseusk &amp; Taktiline Geenius:</strong> Kõige meeldejäävamate hetkede eest väljakul.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="registreerimine">
+      <h2 class="section-title">Registreerimine ja osalejad</h2>
+      <p class="section-subtitle">Pane oma nimi kirja. Kohalikus brauseris salvestub nimekiri automaatselt.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Registreeru turniirile</h3>
+          <form id="regForm">
+            <label>Nimi<input type="text" id="playerName" placeholder="nt Mari Maasikas" required /></label>
+            <label>Mängutase / eelistus<select id="playerLevel"><option value="Algaja / lõbus">Algaja / lõbus</option><option value="Kesktase">Kesktase</option><option value="Kogenud">Kogenud</option></select></label>
+            <label>Paariline või märkus (valikuline)<input type="text" id="playerNote" placeholder="nt otsin paarilist või tulen kahekesi" /></label>
+            <button class="btn btn-primary" type="submit">Lisa mind nimekirja</button>
+            <div class="status-msg" id="statusMsg"></div>
+          </form>
+        </div>
+        <div class="card"><h3>Kirjas olevad mängijad (<span id="playerCount">0</span>)</h3><ul class="players-list" id="playersList"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Aastavahetuse Padeliturniir · Korraldaja: Lisa siia oma nimi või kontakt</footer>
+
+  <script>
+    const STORAGE_KEY="aastavahetuse_padel_osalejad_v1";
+    const defaultPlayers=[{name:"Korraldaja (näidis)",level:"Kesktase",note:"Võtab vastu"}];
+    function loadPlayers(){try{const saved=localStorage.getItem(STORAGE_KEY);if(!saved)return defaultPlayers;const parsed=JSON.parse(saved);return Array.isArray(parsed)&&parsed.length?parsed:defaultPlayers}catch{return defaultPlayers}}
+    function savePlayers(list){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(list))}catch{}}
+    function escapeHtml(str){return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;")}
+    function renderPlayers(){const list=loadPlayers(),ul=document.getElementById("playersList"),count=document.getElementById("playerCount");count.textContent=list.length;ul.innerHTML="";list.forEach((p,idx)=>{const li=document.createElement("li");li.className="player-row";const noteText=p.note?` · ${p.note}`:"";li.innerHTML=`<div><strong>${idx+1}. ${escapeHtml(p.name)}</strong><div style="font-size:.84rem;color:#b6c6dc">${escapeHtml(p.level)}${escapeHtml(noteText)}</div></div><span class="tag">${escapeHtml(p.level)}</span>`;ul.appendChild(li)})}
+    document.getElementById("regForm").addEventListener("submit",e=>{e.preventDefault();const nameInput=document.getElementById("playerName"),levelInput=document.getElementById("playerLevel"),noteInput=document.getElementById("playerNote"),msg=document.getElementById("statusMsg");const name=nameInput.value.trim();if(!name)return;const list=loadPlayers();list.push({name,level:levelInput.value,note:noteInput.value.trim()});savePlayers(list);renderPlayers();nameInput.value="";noteInput.value="";msg.textContent="Lisatud nimekirja!";setTimeout(()=>{msg.textContent=""},3000)});
+    renderPlayers();
+  </script>
+</body>
+</html>
